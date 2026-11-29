@@ -1,5 +1,20 @@
 # Changelog
 
+## [1.23.1](https://github.com/TylerVigario/website/compare/v1.23.0...v1.23.1) (2026-11-29)
+
+### Bug Fixes
+
+* **forms:** Answer a missing or mistyped field in the schema's own words
+
+### Build & Packaging
+
+* **deps:** Bump the astro group with 3 updates
+* **deps:** Bump better-sqlite3 from 13.0.3 to 13.2.0
+* **deps:** Bump nodemailer, browserslist and the indirect runtime packages
+* **deps:** Bump astro to 7.4.13, @astrojs/node to 11.1.14 and @astrojs/sitemap to 3.7.6
+* Build and test on Node 24.22.3, the version the host now has
+* **deps:** Bump nodemailer from 10.6.0 to 10.6.1
+
 ## [1.23.0](https://github.com/TylerVigario/website/compare/v1.22.0...v1.23.0) (2026-11-20)
 
 ### Features
