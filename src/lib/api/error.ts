@@ -174,8 +174,8 @@ export function methodNotAllowed(allowed: readonly string[]): Response {
  *  security boundary for a media type.
  *
  *  A URL that is not valid percent-encoded UTF-8, in its path or its
- *  query (`/api/%C0%AF`, a bare `%`), is answered `400` "Bad request.",
- *  with no Content-Type, by the Node adapter's server, before it serves
+ *  query (`/api/%C0%AF`, a bare `%`), is answered `400 text/plain`,
+ *  "Bad request.", by the Node adapter's server, before it serves
  *  a file or hands the request to Astro. A path still encoded after ten
  *  decodes is answered by Astro with an empty `400`, before middleware
  *  or routing, so that nothing checks one path while a later decode
