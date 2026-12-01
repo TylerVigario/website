@@ -197,6 +197,19 @@ forgeable by anyone, so the site has no server islands, and anything
 that loads after its page goes through an endpoint that validates its
 input, as the forms do.
 
+**Settings are read when the server runs, never at build.** Vite
+replaces `import.meta.env.X` in server code with X's value at build
+(Astro's environment variables guide: "statically replaced at build
+time"), and the release publishes that bundle. A secret read that way
+ships in a public release, and any setting read that way makes the
+tarball depend on the machine that built it. Measured: a variable set
+only for the build and read as `import.meta.env.X` in a route came out
+as its value in `dist/server`, while the same read through `process.env`
+stayed a read. So every setting comes from `process.env`, and ESLint
+refuses any `import.meta.env` read but Astro's own flags (`PROD`, `DEV`,
+`MODE`, `SSR`, `BASE_URL`, `SITE`, `ASSETS_PREFIX`), which are the same
+on every machine.
+
 What is true about the app regardless of what ships it: `astro build`
 emits `dist/client/` (the static tree, which a web server serves
 directly) and `dist/server/entry.mjs` (the Node process, which exists
