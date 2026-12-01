@@ -12,6 +12,10 @@ import pkg from "./package.json" with { type: "json" };
 const BASELINE_YEAR = Number(/\bbaseline (\d{4})\b/.exec(pkg.browserslist.join(","))?.[1]);
 if (!BASELINE_YEAR) throw new Error("eslint.config.js: the browserslist names no Baseline year");
 
+// What Astro itself puts in import.meta.env, from its config and the
+// command, the same on every machine: the only reads the rule below allows.
+const ASTRO_ENV_FLAGS = ["PROD", "DEV", "MODE", "SSR", "BASE_URL", "SITE", "ASSETS_PREFIX"];
+
 export default defineConfig([
   globalIgnores(["dist/**", "dist-release/**", ".astro/**"]),
 
@@ -23,6 +27,33 @@ export default defineConfig([
     extends: [tseslint.configs.recommendedTypeChecked],
     languageOptions: {
       parserOptions: { projectService: true, tsconfigRootDir: import.meta.dirname },
+    },
+  },
+
+  // A setting is read from process.env when the server runs, never through
+  // import.meta.env. Vite replaces `import.meta.env.X` with X's value at
+  // build, and the release publishes the server bundle, so a secret read
+  // that way would ship in a public release, and any setting would make
+  // the tarball depend on the machine that built it. Astro's own flags
+  // do not come from the environment, and stay allowed. Reading the
+  // object whole is refused as well, since what it holds is decided at
+  // build too.
+  {
+    files: ["**/*.{js,mjs,cjs,ts,mts,cts,astro}"],
+    rules: {
+      "no-restricted-syntax": [
+        "error",
+        {
+          selector:
+            "MemberExpression[object.type='MetaProperty'][property.name='env']:not(MemberExpression > MemberExpression.object)",
+          message:
+            "Read import.meta.env only by the name of one of Astro's flags; a setting comes from process.env when the server runs (eslint.config.js says why).",
+        },
+        {
+          selector: `MemberExpression[object.object.type='MetaProperty'][object.property.name='env']:matches([computed=true], :not([property.name=/^(${ASTRO_ENV_FLAGS.join("|")})$/]))`,
+          message: `import.meta.env.* is written into the build; read a setting from process.env when the server runs. Allowed: ${ASTRO_ENV_FLAGS.join(", ")} (eslint.config.js says why).`,
+        },
+      ],
     },
   },
 
