@@ -175,13 +175,35 @@ lockfile records and a tarball the registry serves differently is
 refused, fixes Astro's `key` and writes the archive itself, in Node
 (`scripts/tar-gz.ts`, held by a test to the bytes GNU tar writes), so
 the Node `.nvmrc` names is the whole toolchain. A rebuild needs
-nodejs.org's build of that Node, Linux x64, and the same checkout path,
-because Astro writes absolute source paths into the server bundle. A
-distribution's build of the same version may link the system's zlib, as
-Fedora's does, and compress the archive differently; the release script
-warns when it runs on one.
-Every byte of a rebuild matches, from a cold cache as from a warm one
-(measured on astro 7.4.5).
+nodejs.org's build of that Node, Linux x64, and the runner's checkout
+path (`/home/runner/work/website/website`), because Astro writes
+absolute source paths into the server bundle. A distribution's build of
+the same version may link the system's zlib, as Fedora's does, and
+compress the archive differently; the release script warns when it runs
+on one.
+
+It needs the release's environment as well, because Astro writes part
+of that into `dist/server/entry.mjs`. Its actions runtime, bundled
+though the site has none, reads `import.meta.env?.PROD` and `?.DEV`.
+Astro takes the `?.` for a read of the whole object, and writes into
+each of those two modules every variable the build sees, from the
+environment or a `.env*` file, whose name appears anywhere in the
+module's source. v1.23.1 carries `CI` (`true`), `VERSION` (`1.23.1`) and
+`_`, the npm the step's bash ran
+(`/opt/hostedtoolcache/node/24.22.3/x64/bin/npm`). That reaches the
+build because npm's script shell on the runner is dash, which passes `_`
+on where bash would replace it. So a rebuild puts that Node at
+setup-node's path, sets `CI` and `VERSION` as the release did, runs npm
+from bash with `npm_config_script_shell=/usr/bin/dash`, and has no other
+variable Astro would match: `PORT`, from `.env.example`, is one, whether
+set in the environment or in `.env.local`. Measured on v1.23.1 (astro
+7.4.13): a rebuild that way matches the attested sha256 byte for byte,
+from a cold cache as from a warm one. With bash as the script shell and
+no `CI` or `VERSION`, or with `PORT` set, `entry.mjs` differs, and
+nothing else does but its line in `MANIFEST.sha256`. None of it is
+secret, since the build job holds no secret. Astro has called the
+matching a bug to fix, so an Astro update is the time to check what
+`entry.mjs` carries.
 
 **Astro's `key` is public, so nothing may rely on it.** Astro encrypts
 the props of server islands with a key it bakes into
