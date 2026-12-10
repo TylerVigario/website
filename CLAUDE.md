@@ -448,8 +448,8 @@ tests/                                # one file per property, each opening with
                                       # what it proves (never-erase, form-rules,
                                       # submit, relay, page-frame, ...)
 
-(no docs/, packaging/, instrumentation.ts or sentry.*.config.ts — if a
-sibling repo or an old memory says otherwise, the tree above is right)
+(no docs/, packaging/, instrumentation.ts or sentry.*.config.ts — if an
+old memory says otherwise, the tree above is right)
 ```
 
 ## Form patterns (progressive enhancement + zod + Problem Details)
@@ -598,7 +598,7 @@ npm run check:install-scripts     # every dependency install script is approved 
 
 ## Git + PR workflow
 
-Hard rules. These mirror pipetree's; they exist because violating them produced concrete, hard-to-undo damage in the sibling repos.
+Hard rules.
 
 - **No direct commits to `main`.** Always branch first — `git branch --show-current` before any commit; if it says `main`, `git checkout -b <type>/<slug>` first. The release workflow's `chore(release)` commit is the only thing that lands directly on `main`.
 - **Linear-only `main`, no force-push.** Rebase is the workflow. If a pull created a merge commit, fix it (reset + rebase + re-apply) rather than merging.
