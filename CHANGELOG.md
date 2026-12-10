@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.23.2](https://github.com/TylerVigario/website/compare/v1.23.1...v1.23.2) (2026-12-10)
+
+### Build & Packaging
+
+* **deps:** Bump sharp from 0.35.5 to 0.35.6
+* **deps:** Bump vite from 8.3.8 to 8.4.1
+
 ## [1.23.1](https://github.com/TylerVigario/website/compare/v1.23.0...v1.23.1) (2026-11-29)
 
 ### Bug Fixes
