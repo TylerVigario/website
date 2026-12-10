@@ -33,7 +33,7 @@ commit_preprocessors = [
   # request merged ends in one.
   { pattern = '\s*\(#\d+\)', replace = "" },
 ]
-# Angular Conventional Commits. The line these parsers draw is DID THE
+# Conventional Commits. The line these parsers draw is DID THE
 # ARTIFACT CHANGE — because the version names a tarball, and two
 # tarballs with different bytes should not answer to the same number.
 #
@@ -57,22 +57,26 @@ commit_preprocessors = [
 # `chore` covers `chore(release)` too, which keeps the release commits
 # out of the changelog they generate.
 #
-# `style` is skipped like the rest of that set. It is a valid type —
-# .commitlintrc.js inherits the eleven Angular types from
-# config-conventional rather than declaring a subset — it simply cannot
-# reach the artifact, so it neither bumps nor appears.
+# `style` is skipped like the rest of that set. It is a valid type, one
+# of the starter types @tylervigario/commitlint-config accepts; it simply
+# cannot reach the artifact, so it neither bumps nor appears.
+#
+# Every parser ignores case, because commitlint accepts a type in any
+# case, as the specification asks. Matched by `^feat`, a `Feat:` commit
+# passed commitlint and was then skipped here, so it neither bumped nor
+# appeared (measured: v1.0.0 stayed v1.0.0; with `(?i)`, v1.1.0).
 commit_parsers = [
-  { message = "^feat",     group = "<!-- 0 -->Features" },
-  { message = "^fix",      group = "<!-- 1 -->Bug Fixes" },
-  { message = "^revert",   group = "<!-- 1 -->Bug Fixes" },
-  { message = "^perf",     group = "<!-- 2 -->Performance" },
-  { message = "^refactor", group = "<!-- 3 -->Refactoring" },
-  { message = "^build",    group = "<!-- 4 -->Build & Packaging" },
-  { message = "^style",    skip = true },
-  { message = "^ci",       skip = true },
-  { message = "^docs",     skip = true },
-  { message = "^test",     skip = true },
-  { message = "^chore",    skip = true },
+  { message = "(?i)^feat",     group = "<!-- 0 -->Features" },
+  { message = "(?i)^fix",      group = "<!-- 1 -->Bug Fixes" },
+  { message = "(?i)^revert",   group = "<!-- 1 -->Bug Fixes" },
+  { message = "(?i)^perf",     group = "<!-- 2 -->Performance" },
+  { message = "(?i)^refactor", group = "<!-- 3 -->Refactoring" },
+  { message = "(?i)^build",    group = "<!-- 4 -->Build & Packaging" },
+  { message = "(?i)^style",    skip = true },
+  { message = "(?i)^ci",       skip = true },
+  { message = "(?i)^docs",     skip = true },
+  { message = "(?i)^test",     skip = true },
+  { message = "(?i)^chore",    skip = true },
 ]
 
 [bump]
