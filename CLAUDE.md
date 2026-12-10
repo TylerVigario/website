@@ -175,13 +175,35 @@ lockfile records and a tarball the registry serves differently is
 refused, fixes Astro's `key` and writes the archive itself, in Node
 (`scripts/tar-gz.ts`, held by a test to the bytes GNU tar writes), so
 the Node `.nvmrc` names is the whole toolchain. A rebuild needs
-nodejs.org's build of that Node, Linux x64, and the same checkout path,
-because Astro writes absolute source paths into the server bundle. A
-distribution's build of the same version may link the system's zlib, as
-Fedora's does, and compress the archive differently; the release script
-warns when it runs on one.
-Every byte of a rebuild matches, from a cold cache as from a warm one
-(measured on astro 7.4.5).
+nodejs.org's build of that Node, Linux x64, and the runner's checkout
+path (`/home/runner/work/website/website`), because Astro writes
+absolute source paths into the server bundle. A distribution's build of
+the same version may link the system's zlib, as Fedora's does, and
+compress the archive differently; the release script warns when it runs
+on one.
+
+It needs the release's environment as well, because Astro writes part
+of that into `dist/server/entry.mjs`. Its actions runtime, bundled
+though the site has none, reads `import.meta.env?.PROD` and `?.DEV`.
+Astro takes the `?.` for a read of the whole object, and writes into
+each of those two modules every variable the build sees, from the
+environment or a `.env*` file, whose name appears anywhere in the
+module's source. v1.23.1 carries `CI` (`true`), `VERSION` (`1.23.1`) and
+`_`, the npm the step's bash ran
+(`/opt/hostedtoolcache/node/24.22.3/x64/bin/npm`). That reaches the
+build because npm's script shell on the runner is dash, which passes `_`
+on where bash would replace it. So a rebuild puts that Node at
+setup-node's path, sets `CI` and `VERSION` as the release did, runs npm
+from bash with `npm_config_script_shell=/usr/bin/dash`, and has no other
+variable Astro would match: `PORT`, from `.env.example`, is one, whether
+set in the environment or in `.env.local`. Measured on v1.23.1 (astro
+7.4.13): a rebuild that way matches the attested sha256 byte for byte,
+from a cold cache as from a warm one. With bash as the script shell and
+no `CI` or `VERSION`, or with `PORT` set, `entry.mjs` differs, and
+nothing else does but its line in `MANIFEST.sha256`. None of it is
+secret, since the build job holds no secret. Astro has called the
+matching a bug to fix, so an Astro update is the time to check what
+`entry.mjs` carries.
 
 **Astro's `key` is public, so nothing may rely on it.** Astro encrypts
 the props of server islands with a key it bakes into
@@ -570,7 +592,7 @@ npm run check:install-scripts     # every dependency install script is approved 
 - TypeScript `strict` plus `noUncheckedIndexedAccess`: an index into an array or record is possibly `undefined`, so a guard has to be one the compiler can see. The scripts are TypeScript too, which Node 24 runs directly by stripping the types (`astro.config.ts` is TypeScript as well, loaded through Vite), so `erasableSyntaxOnly` is on: nothing that needs compiling (enums, namespaces, parameter properties) passes the typecheck. Where Node runs a file itself, in the scripts and what they import, a relative import names its `.ts` file. Only `eslint.config.js` and `.commitlintrc.js` stay JavaScript, because loading those as TypeScript needs a dependency.
 - ESLint flat config with type-aware rules (`recommendedTypeChecked`). `req.json()` returns `any` — always parse through a zod schema.
 - Path alias: `@/*` → `src/*`.
-- **Conventional Commits** — Angular type set, inherited from `@commitlint/config-conventional` rather than declared. The line the types draw is **did the artifact change**, because the version names a tarball: `feat` (minor bump), `fix` / `revert` / `perf` / `refactor` / `build` (patch bump), all six in the changelog; `ci` / `docs` / `test` / `chore` / `style` reach no artifact, so no bump and no changelog entry. Matches pipetree's set (the canonical sibling). `.commitlintrc.js` carries only genuine overrides — the type set, type-case and subject rules come from the extended config, so there is no second copy to drift. The bump matrix lives in `cliff.toml`'s `commit_parsers`. `footer-leading-blank` is deliberately off (the conventional-changelog parser greedy-detected mid-body `Word:` line starts as the footer boundary and false-fired on natural prose like "What landed:" / "Why:"; the comment in `.commitlintrc.js` records why).
+- **Conventional Commits**, as `@tylervigario/commitlint-config` defines them. `.commitlintrc.js` only extends it, and it is installed from GitHub, since it is not on npm. It takes the conventional parser, accepts `feat` and `fix` always and the nine starter types beside them, in any case, refuses GitHub's `Revert "…"` title (`revert: …` passes), lets through unchecked only what git writes on a branch (merges, `fixup!`), and has no style rules: no length limits, no case rules. The line the types draw is **did the artifact change**, because the version names a tarball: `feat` (minor bump), `fix` / `revert` / `perf` / `refactor` / `build` (patch bump), all six in the changelog; `ci` / `docs` / `test` / `chore` / `style` reach no artifact, so no bump and no changelog entry. The bump matrix lives in `cliff.toml`'s `commit_parsers`, which ignore case as commitlint does: a case-sensitive parser skipped a `Feat:` commit, so it neither bumped nor reached the changelog.
 - Husky hooks: `pre-commit` runs `astro sync` (the generated types ESLint's type-aware rules read) → `lint-staged` (plus a Windows guard that re-stages what the formatters changed, for files staged whole only, so a hunk left unstaged is never committed) → `typecheck` → `test`; `commit-msg` runs `commitlint`; `pre-push` enforces the `<type>/<slug>` branch-name convention, then `check:pins` → `check:install-scripts` → `lint:actions` → the lockfile's coverage (`gh actions-lock --verify-local`, reported as skipped where the extension is not installed) → `typecheck` → `lint:js` → `lint:md` → `format` (all three over the whole tree) → `test` → `build` → `check:bundles` → `check:forms`. Local is a superset of the gate: everything `ci.yml` checks is checked here first, except the dev-server smoke test, which needs a disposable machine, the release-artifact check, which needs the registry and runs only where the artifact does (linux-x64), and the lockfile's check of each pin against upstream, which needs the network. CodeQL's analysis and the pull-request title check run on GitHub only.
 - `CHANGELOG.md` is regenerated from commits by git-cliff at release time — never hand-edit. Fix the commit message, not the changelog. (Because `ci`/`docs`/`test`/`chore`/`style` are skipped, a regeneration drops those entries — the changelog reflects what changed in the artifact, not every commit. One parser list drives the changelog **and** `--bumped-version`, so a type cannot be recorded without also bumping; that coupling is why "every commit in the changelog" is not on the table. It ships inside the release tarball, so it is read on the host, not only on GitHub.)
 
