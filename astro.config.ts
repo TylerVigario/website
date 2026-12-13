@@ -127,6 +127,21 @@ export default defineConfig({
   // video and hreflang vocabularies it never uses.
   integrations: [
     sitemap({ namespaces: { news: false, image: false, video: false, xhtml: false } }),
+    // The 404 at /_image above is for the built server. `astro dev` makes
+    // every image on request through that same endpoint, so with it set
+    // for every command, from v1.22.0, no picture loaded in dev: all 385
+    // /_image requests the pages make answered 404. Dev gets back the
+    // endpoint Astro uses there by default, which reads a local image
+    // only where Vite's fs.allow and fs.deny permit.
+    {
+      name: "vigario:image-endpoint-in-dev",
+      hooks: {
+        "astro:config:setup": ({ command, updateConfig }) => {
+          if (command !== "dev") return;
+          updateConfig({ image: { endpoint: { entrypoint: "astro/assets/endpoint/dev" } } });
+        },
+      },
+    },
   ],
   vite: {
     plugins: [
