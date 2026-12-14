@@ -35,11 +35,11 @@
     "check:install-scripts": "node scripts/check-install-scripts.ts"
   },
   "dependencies": {
-    "@astrojs/node": "^11.1.14",
-    "@astrojs/sitemap": "^3.7.6",
+    "@astrojs/node": "^11.1.15",
+    "@astrojs/sitemap": "^3.7.7",
     "@fontsource-variable/geist": "^5.3.1",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.4.13",
+    "astro": "^7.4.14",
     "better-sqlite3": "^13.2.0",
     "browserslist": "^4.29.6",
     "nodemailer": "^10.6.4",
