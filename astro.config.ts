@@ -127,6 +127,21 @@ export default defineConfig({
   // video and hreflang vocabularies it never uses.
   integrations: [
     sitemap({ namespaces: { news: false, image: false, video: false, xhtml: false } }),
+    // The 404 at /_image above is for the built server. `astro dev` makes
+    // every image on request through that same endpoint, so with it set
+    // for every command, from v1.22.0, no picture loaded in dev: all 385
+    // /_image requests the pages make answered 404. Dev gets back the
+    // endpoint Astro uses there by default, which reads a local image
+    // only where Vite's fs.allow and fs.deny permit.
+    {
+      name: "vigario:image-endpoint-in-dev",
+      hooks: {
+        "astro:config:setup": ({ command, updateConfig }) => {
+          if (command !== "dev") return;
+          updateConfig({ image: { endpoint: { entrypoint: "astro/assets/endpoint/dev" } } });
+        },
+      },
+    },
   ],
   vite: {
     plugins: [
@@ -203,5 +218,19 @@ export default defineConfig({
       cssTarget: cssTarget(),
     },
     ssr: { external: RUNTIME_EXTERNALS },
+    // The dev server refuses files outside the project, and the secrets
+    // inside it (.env*, *.pem, .git), but by default only where Vite reads
+    // the file itself. A file a plugin's own `load` hook reads was served
+    // unchecked: on vite 8.4.1 and astro 7.4.13, `astro dev` answered
+    // /@fs/<any path>.md with the file's contents, because Astro's
+    // Markdown plugin reads it, so every Markdown file this account can
+    // read was one request away. "extended" applies the same check to
+    // those, and the request is a 403. Most of Vite's published dev-server
+    // advisories were bypasses of exactly this check, so it is worth
+    // having in more places. Listening on localhost does not keep a dev
+    // server private: every account on the machine can reach it.
+    //
+    // Dev only: the build reads no `server` option.
+    server: { fs: { strict: "extended" } },
   },
 });
