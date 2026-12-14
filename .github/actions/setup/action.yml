@@ -13,7 +13,7 @@ description: >-
 runs:
   using: composite
   steps:
-    - uses: actions/setup-node@v7.1.0
+    - uses: actions/setup-node@v7.2.0
       with:
         # .nvmrc IS the pin. Reading it here means the composite needs
         # no node-version input — that would just be another place to

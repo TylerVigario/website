@@ -50,7 +50,7 @@ jobs:
           persist-credentials: false
       # The Node the pins name, which is what runs the script: Node strips
       # its types, and the runner image's own Node may not.
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version-file: .nvmrc
           package-manager-cache: false
