@@ -1,5 +1,13 @@
 # Changelog
 
+## [1.23.3](https://github.com/TylerVigario/website/compare/v1.23.2...v1.23.3) (2026-12-15)
+
+### Build & Packaging
+
+* **deps:** Bump nodemailer from 10.6.1 to 10.6.4
+* **deps:** Bump @fontsource-variable/geist from 5.3.0 to 5.3.1
+* **deps:** Bump the astro group across 1 directory with 3 updates
+
 ## [1.23.2](https://github.com/TylerVigario/website/compare/v1.23.1...v1.23.2) (2026-12-10)
 
 ### Build & Packaging
