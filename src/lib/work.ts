@@ -109,6 +109,15 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    title: "Gumption",
+    category: "Custom software",
+    summary:
+      "Label printing for a store counter, on any label printer: pick a product on a touchscreen, enter a quantity, print. It checks every label against the type size US food labels require, and refuses one rather than shrink it.",
+    status: "In development",
+    tags: ["Windows", ".NET", "Touchscreen", "Open source"],
+    href: "https://github.com/TylerVigario/gumption",
+  },
+  {
     title: "reckon",
     category: "Custom software",
     summary:
