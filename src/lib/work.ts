@@ -49,10 +49,10 @@ export const caseStudies: CaseStudy[] = [
     title: "Pipetree",
     category: "Custom software",
     summary:
-      "An operations platform for crossbore CCTV pipe inspection. Operators enter typed field data; the system derives a live infrastructure graph; project managers resolve problems inline on the graph. In production daily since early 2026, released open source under AGPL.",
-    tags: ["Next.js", "PostgreSQL", "PWA", "Self-hosted", "Open source"],
+      "An operations platform for crossbore CCTV pipe inspection. Operators enter typed field data; the system derives a live infrastructure graph; project managers resolve problems inline on the graph. In daily production from early 2026 until July 2026, and released open source under AGPL.",
+    tags: ["Next.js", "PostgreSQL", "PWA", "Self-hosted"],
     year: "2026",
-    status: "In production",
+    status: "Open source",
     preview: "work/pipetree/addresses-full.webp",
   },
   {
