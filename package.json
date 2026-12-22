@@ -35,11 +35,11 @@
     "check:install-scripts": "node scripts/check-install-scripts.ts"
   },
   "dependencies": {
-    "@astrojs/node": "^11.2.0",
+    "@astrojs/node": "^11.2.1",
     "@astrojs/sitemap": "^3.7.8",
     "@fontsource-variable/geist": "^5.3.1",
     "@tailwindcss/vite": "^4.3.5",
-    "astro": "^7.4.14",
+    "astro": "^7.5.2",
     "better-sqlite3": "^13.2.0",
     "browserslist": "^4.29.6",
     "nodemailer": "^10.6.7",
@@ -55,7 +55,7 @@
     "@tylervigario/commitlint-config": "github:TylerVigario/commitlint-config#semver:^0.4.0",
     "@types/better-sqlite3": "^9.6.0",
     "@types/node": "^24.19.5",
-    "caniuse-lite": "^1.0.30001833",
+    "caniuse-lite": "^1.0.30001834",
     "conventional-changelog-conventionalcommits": "^10.4.1",
     "eslint": "^10.17.0",
     "eslint-config-prettier": "^10.2.0",
