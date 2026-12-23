@@ -126,12 +126,4 @@ export const projects: Project[] = [
     tags: ["SvelteKit", "PostgreSQL", "Self-hosted", "Open source"],
     href: "https://github.com/TylerVigario/reckon",
   },
-  {
-    title: "Turf Tracker",
-    category: "Custom software",
-    summary:
-      "A phone app for lawn and garden care: your soil test and product list in, the exact dose out, and every application logged with one tap.",
-    status: "In development",
-    tags: ["PWA", "Next.js", "PostgreSQL", "Self-hosted"],
-  },
 ];
