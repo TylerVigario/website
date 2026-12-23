@@ -47,6 +47,17 @@ export const PHONE_SCREENSHOT_GRID: ImageGrid = {
 export const WORK_CARD_SIZES =
   "(min-width: 1152px) 538px, (min-width: 1024px) calc(50vw - 38px), calc(100vw - 50px)";
 
+/** The work on a service page: one column, two from sm (640px), three
+ *  from lg (1024px). Three columns: (100vw - 48 - 48) / 3 - 2 =
+ *  33.33vw - 34px, until the container stops growing at 1152px:
+ *  (1104 - 48) / 3 - 2 = 350px. Two columns: (100vw - 48 - 24) / 2 - 2 =
+ *  50vw - 38px. */
+export const SERVICE_WORK_GRID: ImageGrid = {
+  class: "grid gap-6 sm:grid-cols-2 lg:grid-cols-3",
+  sizes:
+    "(min-width: 1152px) 350px, (min-width: 1024px) calc(33.33vw - 34px), (min-width: 640px) calc(50vw - 38px), calc(100vw - 50px)",
+};
+
 /** The image beside a case study's introduction: the 1.1fr column of
  *  lg:grid-cols-[0.9fr_1.1fr] with gap-12 (48px), so 0.55 of what the gap
  *  leaves: (100vw - 48 - 48) * 0.55 - 2 = 55vw - 55px, and

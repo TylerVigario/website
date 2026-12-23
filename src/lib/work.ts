@@ -105,6 +105,8 @@ export type Project = {
   tags: string[];
   /** The public source, when there is one. */
   href?: string;
+  /** A screenshot, relative to src/assets/images, as for a case study. */
+  preview?: string;
 };
 
 export const projects: Project[] = [
@@ -116,6 +118,7 @@ export const projects: Project[] = [
     status: "In development",
     tags: ["Windows", ".NET", "Touchscreen", "Open source"],
     href: "https://github.com/TylerVigario/gumption",
+    preview: "work/gumption/station.webp",
   },
   {
     title: "reckon",
@@ -125,5 +128,6 @@ export const projects: Project[] = [
     status: "In development",
     tags: ["SvelteKit", "PostgreSQL", "Self-hosted", "Open source"],
     href: "https://github.com/TylerVigario/reckon",
+    preview: "work/reckon/today.webp",
   },
 ];
