@@ -80,7 +80,7 @@ export const caseStudies: CaseStudy[] = [
     title: "Bravo Farms",
     category: "Managed IT",
     summary:
-      "A family business since 1979, with two stores. VTS has looked after its IT since 2021: sixteen machines under remote management, register backups verified before they go off-site, the phones, the online store, and a written record of how each store actually works.",
+      "A family business since 1979, with two stores. VTS has looked after its IT since 2021: seventeen machines under remote management, register backups verified before they go off-site, the phones, the online store, and a written record of how each store actually works.",
     tags: ["Remote management", "Verified backups", "Point of sale", "VoIP", "Online store"],
     year: "2021–",
     status: "Ongoing",
@@ -88,7 +88,7 @@ export const caseStudies: CaseStudy[] = [
       logo: "work/voip/bravo-farms-logo.png",
       logoAlt: "Bravo Farms",
       after: "Since 2021",
-      caption: "2 stores · 16 machines · backups verified off-site",
+      caption: "2 stores · 17 machines · backups verified off-site",
       backdrop: bravoFarmsKettlemanCity,
     },
   },
