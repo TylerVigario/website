@@ -14,6 +14,11 @@ import PhotoCredit from "@/components/PhotoCredit.astro";
  * The logo is drawn at a fixed height, so it is served at that height and
  * twice it, and Astro works out the width.
  *
+ * The logo and the text step down with the panel's own width, through
+ * container queries, not the screen's: a hero on a phone is as narrow as a
+ * card. So the figure stays on one line, and everything inside the panel,
+ * from 270px up.
+ *
  * A backdrop, when the outcome has one, is the client's own place, faded
  * behind the logo. The wash is white at 90% in the middle, where the text
  * is, thinning to 65% at the corners; on a phone the text reaches nearly
@@ -35,8 +40,8 @@ const images = import.meta.glob<{ default: ImageMetadata }>("/src/assets/images/
 });
 const logo = images[`/src/assets/images/${outcome.logo}`]?.default;
 if (!logo) throw new Error(`No image at src/assets/images/${outcome.logo}`);
-// The logo's height in px at its largest, from the classes below (sm:h-11
-// on a card, sm:h-16 in a hero). Astro sizes it from that and serves a
+// The logo's height in px at its largest, from the classes below (@md:h-11
+// on a card, @md:h-16 in a hero). Astro sizes it from that and serves a
 // 2x copy for dense screens. Reading the logo's own width or height here
 // would make the build ship the original file as well, so nothing does.
 const height = lead ? 64 : 44;
@@ -48,7 +53,7 @@ const Frame = lead && outcome.backdrop ? "figure" : Fragment;
 <Frame>
 <div
   class:list={[
-    "relative flex aspect-video flex-col items-center justify-center overflow-hidden px-6 text-center",
+    "@container relative flex aspect-video flex-col items-center justify-center overflow-hidden px-6 text-center",
     outcome.backdrop ? "bg-surface-light" : "bg-linear-to-br from-accent/5 via-surface to-surface",
     lead ? "rounded-xl border border-border shadow-2xl" : "border-b border-border",
   ]}
@@ -74,7 +79,12 @@ const Frame = lead && outcome.backdrop ? "figure" : Fragment;
       </>
     )
   }
-  <div class:list={["relative flex flex-col items-center", lead ? "gap-4" : "gap-3"]}>
+  <div
+    class:list={[
+      "relative flex flex-col items-center",
+      lead ? "gap-2 @xs:gap-3 @sm:gap-4" : "gap-2 @xs:gap-3",
+    ]}
+  >
     <Picture
       src={logo}
       alt={outcome.logoAlt}
@@ -87,18 +97,18 @@ const Frame = lead && outcome.backdrop ? "figure" : Fragment;
       class:list={[
         "w-auto",
         lead
-          ? "h-12 sm:h-16"
-          : "h-9 transition-transform duration-500 ease-out group-hover:scale-105 sm:h-11",
+          ? "h-8 @xs:h-10 @sm:h-12 @md:h-16"
+          : "h-8 transition-transform duration-500 ease-out group-hover:scale-105 @xs:h-9 @md:h-11",
       ]}
     />
-    <div class="flex items-baseline justify-center gap-2.5">
+    <div class="flex items-baseline justify-center gap-1.5 @xs:gap-2.5">
       {
         outcome.before && (
           <>
             <span
               class:list={[
                 "font-semibold text-muted line-through decoration-muted/40",
-                lead ? "text-lg sm:text-xl" : "text-base",
+                lead ? "text-sm @xs:text-base @sm:text-lg @md:text-xl" : "text-sm @xs:text-base",
               ]}
             >
               {outcome.before}
@@ -109,14 +119,19 @@ const Frame = lead && outcome.backdrop ? "figure" : Fragment;
           </>
         )
       }
-      <span class:list={["font-bold text-accent-ink", lead ? "text-3xl sm:text-4xl" : "text-2xl"]}>
+      <span
+        class:list={[
+          "font-bold text-accent-ink",
+          lead ? "text-lg @xs:text-2xl @sm:text-3xl @md:text-4xl" : "text-lg @xs:text-2xl",
+        ]}
+      >
         {outcome.after}
       </span>
     </div>
     <p
       class:list={[
         "font-medium uppercase tracking-wider text-muted",
-        lead ? "text-xs" : "text-[0.7rem]",
+        lead ? "text-[0.7rem] @sm:text-xs" : "text-[0.7rem]",
       ]}
     >
       {outcome.caption}
