@@ -42,8 +42,8 @@ export const PHONE_SCREENSHOT_GRID: ImageGrid = {
   sizes: "(min-width: 816px) 370px, (min-width: 640px) calc(50vw - 38px), calc(100vw - 50px)",
 };
 
-/** A case study's card on /work: one column, then two from lg (1024px),
- *  the same arithmetic as the screenshot grid from there. */
+/** A card on /work, a case study's or a project's: one column, then two
+ *  from lg (1024px), the same arithmetic as the screenshot grid from there. */
 export const WORK_CARD_SIZES =
   "(min-width: 1152px) 538px, (min-width: 1024px) calc(50vw - 38px), calc(100vw - 50px)";
 
