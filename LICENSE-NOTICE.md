@@ -55,6 +55,8 @@ and `icon-512.png`. The reservation follows the files, not the path.
   captions and descriptions of their screenshots in
   `src/components/ItalesowellScreenshots.astro` and
   `src/components/PipetreeScreenshots.astro`
+- the work in development: its entries in `src/lib/work.ts` and its
+  section of `src/pages/work.astro`
 - service descriptions in `src/lib/services.ts`, `src/pages/services.astro`,
   `src/pages/services/` and `src/components/Services.astro`
 - the POTS migration copy in `src/components/POTSLanding.astro` and
