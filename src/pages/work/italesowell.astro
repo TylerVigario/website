@@ -19,6 +19,7 @@ const jsonLd = {
   headline: "iTaleSoWell Case Study",
   url: `${site}/work/italesowell`,
   datePublished: "2026-08-04",
+  dateModified: "2026-12-23",
   image: new URL(imgHero0.src, site).href,
   author: founderRef(site),
   publisher: businessRef(site),
@@ -41,61 +42,59 @@ const jsonLd = {
 
 const stats = [
   { value: "34", label: "tales, each with cover art and an ePub" },
-  { value: "30,000+", label: "words — from about 300 to 2,500 apiece" },
-  { value: "0", label: "words retyped — the site harvests them" },
+  { value: "31,860", label: "words, from 274 to 2,485 apiece" },
   { value: "4 min", label: "median read, timed from the prose itself" },
+  { value: "0", label: "cookies set or addresses kept to count a reader" },
 ];
 
 const ideas = [
   {
     title: "The host is the architecture",
-    body: "iTaleSoWell — a masked host with a crypt of tales — isn't a skin over a blog. He decides what the pages are called (Now Showing, The Library, Your Host), what a reader is doing when they arrive (taking a seat), and what a tale is when it opens (a feature). Give a writer a theme and you get decoration. Give them a character and you get an information architecture that writes itself.",
+    body: "The site is presented by a masked host, The Theatre Keeper, and he names its parts: Now Showing, The Library, Your Host. A reader arriving takes a seat, and a tale opens as a feature the host presents, with its premiere and its runtime. The character set the site's structure, not only its look.",
   },
   {
-    title: "A short story is sold by its first line",
-    body: "A wall of cover art is a novel-and-movie idiom, and it fails a thousand-word tale — the art can't carry what the prose can. So the library leads with each tale's actual opening paragraph, pulled from the story rather than written as a blurb. The poster grid is still there as a toggle, for when the art is the point.",
+    title: "A tale leads with its first lines",
+    body: "The Library lists each tale with its opening lines, taken from the story rather than written as a blurb. At a thousand words, the prose shows a reader more than the cover art can. A poster grid is one toggle away, for when the art is the point.",
   },
   {
     title: "Showtimes, not age gates",
-    body: 'The catalogue splits into an Early Show and a Late Show, read off the content rating each tale already carries. It\'s theatre language on purpose. The readers most likely to want the milder shelf are the ones a label like "kids" would condescend to — and a surface that declares itself child-directed invites a body of regulation nobody here needs.',
+    body: "The shelves are an Early Show and a Late Show, read off each tale's rating. The rating is derived: a model answers factual questions about the tale, quoting it, and code turns the answers into an age, calibrated against Common Sense Media's ratings of books. A person can correct any answer, and theirs stands over the model's. Ratings advise; they never lock a tale away.",
   },
 ];
 
 const stack = [
   {
     layer: "Site",
-    choice:
-      "Hand-written HTML, CSS and JavaScript — no framework, no build step, no dependencies to age out from under it",
+    choice: "SvelteKit and Svelte 5 on Node 24, with PostgreSQL 18 through Drizzle",
   },
   {
     layer: "Reading",
     choice:
-      "Scroll or CSS-column page-turns, chapter index derived from the author's own headings, position stored as a fraction so it survives font changes and rotation",
+      "Scroll or page-turns, a chapter index from the author's own headings, position stored as a fraction so it survives font changes and rotation, house lights up or down, and offline reading once installed",
   },
   {
-    layer: "Harvest",
+    layer: "Writing",
     choice:
-      "A Python job reads the author's Wattpad, builds the tale text, cover, ePub and reading time, and opens a pull request for the parts that need a person",
+      "An editor that saves as he types, on a phone or a desktop, with every earlier version kept and any one restorable whole",
   },
   {
     layer: "Media",
     choice:
-      "Covers and ePubs served from a store outside the repository — binaries never enter git history, where they cannot be removed",
+      "Covers and the theater's films stored outside the repository under the SHA-256 of their bytes, never changed and cached for good; covers served as AVIF and WebP at the sizes they are drawn; each ePub built from the tale's text on request",
   },
   {
     layer: "Deploy",
     choice:
-      "A fast-forward git pull into the web root, served by Apache with brotli and immutable asset caching",
+      "A versioned release, built by GitHub Actions and installed by the host, running as a Node service behind Apache",
   },
   {
     layer: "Mail",
-    choice:
-      "Double opt-in list on the author's own domain, sending through SES with DKIM alignment",
+    choice: "Double opt-in on the author's own domain, sent through SES with DKIM and SPF aligned",
   },
 ];
 ---
 
-<Base ogType="article" ogImage={{ src: imgHero0, alt: "The iTaleSoWell landing page: a darkened cinema with a cursed reel on the screen", position: "center" }} title="iTaleSoWell Case Study" description="How VTS built iTaleSoWell — a home for Aniken D. Robinson's dark short fiction. Thirty-four tales, an ePub for every one, and an audience the author owns." jsonLd={jsonLd}>
+<Base ogType="article" ogImage={{ src: imgHero0, alt: "The iTaleSoWell landing page: a darkened theater with a film on the screen", position: "center" }} title="iTaleSoWell Case Study" description="How VTS built iTaleSoWell — a home for Aniken D. Robinson's dark short fiction. Thirty-four tales, an ePub for every one, and an audience the author owns." jsonLd={jsonLd}>
 
     <>
       {/* Hero */}
@@ -108,17 +107,16 @@ const stack = [
                 iTaleSoWell
               </h1>
               <p class="mt-4 text-lg text-muted leading-relaxed">
-                A home for Aniken D. Robinson&apos;s dark short fiction, built and hosted by VTS. A
-                masked host presents the programme; thirty-four tales sit behind him with cover
-                art, a proper reader and a downloadable ePub apiece &mdash; and the reader who likes
-                one finally has a way to find the next.
+                A home for Aniken D. Robinson&apos;s dark short fiction, and the back office he
+                writes it in, built and hosted by VTS. A masked host presents the program:
+                thirty-four tales, each with cover art, a reader and a downloadable ePub.
               </p>
             </div>
             <div data-reveal="scale">
               <div class="relative overflow-hidden rounded-xl border border-border bg-surface-light shadow-2xl">
                 <Picture
                   src={imgHero0}
-                  alt="The iTaleSoWell landing page — a darkened cinema seen from the back row, a cursed reel playing on the screen, and the marquee below it"
+                  alt="The iTaleSoWell landing page: a darkened theater seen from the seats, a film playing on the screen, and the masked host standing among the rows"
                   width={2400}
                   height={1500}
                   priority
@@ -160,22 +158,20 @@ const stack = [
               </h2>
               <div class="mt-6 space-y-4 text-muted leading-relaxed sm:text-lg">
                 <p>
-                  Aniken D. Robinson writes dark short fiction, and writes it fast &mdash; a new
-                  tale most weeks, running from a two-minute dare you read in the dark to an
-                  eleven-minute deep-space slow burn. Under the name iTaleSoWell he had built a real
-                  body of work in a matter of months.
+                  Aniken D. Robinson writes dark short fiction under the name iTaleSoWell. The
+                  thirty-four tales on the site premiered between July 8 and August 30, 2026, and
+                  run from under three hundred words to nearly 2,500.
                 </p>
                 <p>
-                  It was scattered across five houses that don&apos;t talk to each other. Prose on
-                  Wattpad. A single on Kindle. Episodes on YouTube and TikTok. Behind-the-curtain
-                  posts on Instagram. Every one of those platforms owns the relationship with the
-                  reader, decides who sees the next thing, and can change its mind on a Tuesday. A
-                  reader who finished one tale and wanted another had nowhere obvious to go.
+                  His work was scattered across five platforms that don&apos;t talk to each other:
+                  prose on Wattpad, a single on Kindle, episodes on YouTube and TikTok, and posts
+                  on Instagram. Each owns the relationship with the reader and decides who sees the
+                  next thing. A reader who finished one tale had nowhere obvious to find another.
                 </p>
                 <p>
-                  What was missing wasn&apos;t marketing. It was an address of his own &mdash; one
-                  place that holds all of it, presents it the way he&apos;d present it, and turns a
-                  reader who liked something into a reader who comes back.
+                  What was missing was an address of his own: one place that holds all of it,
+                  presented the way he would present it, with a way for a reader to hear about the
+                  next tale.
                 </p>
               </div>
             </div>
@@ -215,7 +211,7 @@ const stack = [
               Cover art and prose are the author&apos;s own.
             </p>
           </div>
-          <ItalesowellScreenshots id="italesowell" from={0} to={4} grid={SCREENSHOT_GRID} class="mt-10" />
+          <ItalesowellScreenshots id="italesowell" from={0} to={6} grid={SCREENSHOT_GRID} class="mt-10" />
         </div>
       </section>
 
@@ -229,25 +225,26 @@ const stack = [
               </h2>
               <div class="mt-6 space-y-4 text-muted leading-relaxed sm:text-lg">
                 <p>
-                  The author writes on an Android handset, and his readers arrive on phones. So the
-                  reader was built there first: a measure capped at about ninety characters so the
-                  eye doesn&apos;t lose its place on the return, a chapter index built from the
-                  headings he already types, and text size that sticks between visits. Reading
-                  position is stored as a fraction rather than a page number &mdash; the only form
-                  that survives changing the font, rotating the phone, or switching between
-                  scrolling and page-turns.
+                  The author&apos;s readers arrive on phones, so the reader was built there first:
+                  lines of about sixty characters, so the eye doesn&apos;t lose its place on the
+                  return, a chapter index built from the headings he types, and a text size that
+                  sticks between visits. Reading position is stored as a fraction rather than a
+                  page number, the only form that survives changing the font, rotating the phone,
+                  or switching between scrolling and page-turns. The house lights go up or down,
+                  and the site installs as an app and reads offline.
                 </p>
                 <p>
-                  Every tale carries a downloadable ePub, generated from the same prose the page
-                  shows. Nobody assembles them by hand, so there is no version of the site where the
-                  download and the page disagree.
+                  He writes in the site&apos;s own editor, which works on a phone as well as a
+                  desktop and saves as he types. Every earlier version of a tale is kept, and any
+                  one can be put back whole. Each ePub is built from the same text the page shows,
+                  when a reader asks for it, so the download and the page cannot disagree.
                 </p>
               </div>
             </div>
           </div>
           <ItalesowellScreenshots id="italesowell"
-            from={4}
-            to={6}
+            from={6}
+            to={8}
             grid={PHONE_SCREENSHOT_GRID}
             class="mt-10"
           />
@@ -264,48 +261,33 @@ const stack = [
               </h2>
               <div class="mt-6 space-y-4 text-muted leading-relaxed sm:text-lg">
                 <p>
-                  A storefront is the easy half. The harder half is the room behind it, where the
-                  author files a tale, names what it is, and decides who hears about it &mdash;
-                  because that is the part he touches every week for years.
+                  Behind the site is Backstage, where the author files a tale, names what it is,
+                  and sees how it is read.
                 </p>
                 <p>
-                  It is built for the numbers he actually has. The overview <em>ranks</em>, rather
-                  than totals, because &ldquo;which of my tales is working&rdquo; is real
-                  information at a hundred reads and the hundred is not, and it reports movement in
-                  people rather than percent, because at this size &ldquo;up fifty percent&rdquo;
-                  means two readers. His own site sits beside the platforms as one channel among
-                  four &mdash; the one marked as his.
+                  The site counts its own readers, once a browser, a tale, a day. Each of those
+                  lands in one square of a six-by-six grid, by how far through the tale the reader
+                  got and how long they read against its runtime, and only the count in each square
+                  is kept: no cookie, no address. A read is an open that meets a rule, and the
+                  Reading page lets him change the rule and see what it would count.
                 </p>
                 <p>
-                  Vocabulary works the way writers do. A new tag arrives <em>held</em>: usable the
-                  moment he invents it mid-sentence, invisible to readers until he promotes it.
-                  Forcing an author to stop and administer a taxonomy gets the taxonomy abandoned;
-                  publishing every passing word as a public category gets it filled with noise. Held
-                  is neither.
+                  A word he coins on a tale arrives <em>held</em>: usable at once, kept from readers
+                  until he makes it public on the Words page, where it can also be renamed or given
+                  a hint.
                 </p>
                 <p>
-                  And the list runs itself without behaving like a bot. Publishing a tale{" "}
-                  <em>is the send</em>, so there is no second thing to remember, but it is capped at
-                  one message a week and delivered at a civil hour, on the principle that a tale
-                  published at three in the morning should not email anyone at three in the morning.
-                  Bounces and complaints suppress themselves against the thresholds the mail
-                  provider actually enforces.
-                </p>
-                <p>
-                  Two people sign in, and they are not equals. Approving a piece of artwork is the
-                  author&apos;s alone; the developer can keep house but cannot bless the work. Even
-                  the notification badges respect it &mdash; a count of decisions waiting on Aniken
-                  never appears on my screen, because a nag about work you are not permitted to do
-                  is just noise.
+                  Two people sign in, and neither outranks the other: either can change anything,
+                  and an audit log records whose each change was.
                 </p>
               </div>
               <p class="mt-6 text-sm text-muted italic leading-relaxed">
-                The back office is shown with sample data at realistic volume &mdash; a dashboard
-                has to be designed against the numbers it will hold, not against an empty state.
+                The back office is shown on a copy of the site with invented read counts. The
+                tales, covers and ratings are the published ones.
               </p>
             </div>
           </div>
-          <ItalesowellScreenshots id="italesowell" from={6} to={12} grid={SCREENSHOT_GRID} class="mt-10" />
+          <ItalesowellScreenshots id="italesowell" from={8} to={14} grid={SCREENSHOT_GRID} class="mt-10" />
         </div>
       </section>
 
@@ -315,14 +297,14 @@ const stack = [
           <div data-reveal="up">
             <div class="mx-auto max-w-3xl">
               <h2 class="text-2xl font-bold tracking-tight text-navy sm:text-4xl">
-                Small enough to outlive its dependencies
+                What it runs on
               </h2>
               <p class="mt-6 text-muted leading-relaxed sm:text-lg">
-                A site for an author&apos;s life&apos;s work should still open in ten years. This
-                one is hand-written HTML, CSS and JavaScript with no framework and no build step
-                &mdash; there is nothing in it to rot. What automation exists sits outside the site:
-                a job that reads the author&apos;s Wattpad and builds the mechanical parts of a new
-                tale, and a deploy that is one fast-forward pull.
+                Since October 3, 2026, the site has been a SvelteKit app with its own PostgreSQL
+                database. It replaced the hand-written site it started as, and every page&apos;s
+                address and each reader&apos;s saved place carried over. A release runs with one
+                package installed, sharp, for images, and no dependency&apos;s install script runs
+                unless it has been approved.
               </p>
             </div>
           </div>
@@ -349,22 +331,19 @@ const stack = [
           <div data-reveal="up">
             <div class="mx-auto max-w-3xl">
               <h2 class="text-2xl font-bold tracking-tight text-navy sm:text-4xl">
-                Automate the mechanical, never the voice
+                What is computed, and what people write
               </h2>
               <div class="mt-6 space-y-4 text-muted leading-relaxed sm:text-lg">
                 <p>
-                  When a new tale appears, the pipeline does the parts with a right answer: the
-                  text, the cover, the ePub, the reading time computed from the word count. It then
-                  stops and asks. The content rating, the logline on the poster, and the host&apos;s
-                  sign-off after the last line are the author&apos;s &mdash; they are judgements
-                  about his own work, and a machine guessing at them would be worse than a machine
-                  not trying.
+                  The parts with a right answer are computed: the runtime from the word count, the
+                  ePub from the text, the covers at the sizes they are drawn, and the facts behind
+                  a rating, each quoted from the tale. The tale, its logline and the host&apos;s
+                  sign-off after the last line are written by people.
                 </p>
                 <p>
-                  The same line runs through the mailing list. It is double opt-in on his own
-                  domain, there is no way to add an address by hand, and every message carries a
-                  one-click way out. An audience nobody can throttle, built one person at a time, is
-                  the only asset in this business that compounds.
+                  The mailing list is double opt-in on his own domain. There is no way to add an
+                  address by hand, every message carries a one-click way out, and one permanent
+                  bounce or one complaint takes an address off the list for good.
                 </p>
               </div>
             </div>
