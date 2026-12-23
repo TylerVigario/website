@@ -130,4 +130,13 @@ export const projects: Project[] = [
     href: "https://github.com/TylerVigario/reckon",
     preview: "work/reckon/today.webp",
   },
+  {
+    title: "Keel",
+    category: "Custom software",
+    summary:
+      "A personal operating system you talk to. You tell an AI about your goals, work, money and health, and it files what matters as records. From them it works out a Direction score, a reality check on whether too much is on the plate.",
+    status: "In development",
+    tags: ["SvelteKit", "PostgreSQL", "AI"],
+    preview: "work/keel/direction.webp",
+  },
 ];
