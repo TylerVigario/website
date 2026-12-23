@@ -41,8 +41,8 @@ VoIP, under the business's logo.
 logo, and the founder's name and likeness: this licence grants no right
 to use any of them, under trademark law (AGPL §7(e)) or otherwise, and a
 fork runs under its own name. `src/assets/images/` in full, apart from the
-photographs under `stock/` and the Bravo Farms logo, which are other
-people's (below) — the VTS logo, the social-sharing card, and every
+photographs under `stock/`, the Bravo Farms logo and the screenshot of
+n2words' site, which are other people's (below) — the VTS logo, the social-sharing card, and every
 client screenshot under `src/assets/images/work/`. Also every file in
 `public/`, which is the logo mark in the formats browsers and home
 screens ask for: `favicon.ico`, `apple-touch-icon.png`, `icon-192.png`
@@ -83,6 +83,12 @@ Bootstrap Icons, under MIT, and carries that notice in the file.
 The Bravo Farms logo, `src/assets/images/work/voip/bravo-farms-logo.png`,
 belongs to Bravo Farms. It names the client beside the work done for
 them, and this licence grants nothing in it.
+
+The screenshot of n2words' site,
+`src/assets/images/work/n2words/demo.webp`, shows its demo
+page (<https://forzagreen.github.io/n2words/>), which is part of n2words,
+under the MIT License, © 2018–2026 Wael TELLAT. It is not reserved
+above, and this licence grants nothing in it.
 
 The photograph behind the homepage hero,
 `src/assets/images/stock/blue-cables-switch.jpg`, is by Scott Rodgerson

@@ -1,6 +1,9 @@
 ---
+import { Picture } from "astro:assets";
+import type { ImageMetadata } from "astro";
 import Base from "@/layouts/Base.astro";
 import { areaServed, SEARCH_PLACE, PHONE, businessRef } from "@/lib/business";
+import { SERVICE_WORK_GRID } from "@/lib/image-sizes";
 import { siteRoot } from "@/lib/site";
 
 /**
@@ -28,6 +31,11 @@ interface Example {
   /** A case study here, or the source elsewhere; none when neither is public. */
   href?: string;
   linkText?: string;
+  /** A screenshot of the work, as a path relative to src/assets/images,
+   *  not a public URL. Drawn across the top of the card at 16:9, cropped
+   *  from the top. Its alt is empty: the card's title and text say what it
+   *  shows. */
+  image?: string;
 }
 
 interface Props {
@@ -67,6 +75,16 @@ const {
   serviceDescription = description,
   approachTitle = "How we work",
 } = Astro.props;
+
+// The examples' screenshots, resolved at build so Astro can size them.
+const screenshots = import.meta.glob<{ default: ImageMetadata }>("/src/assets/images/work/**/*", {
+  eager: true,
+});
+const screenshot = (rel: string): ImageMetadata => {
+  const hit = screenshots[`/src/assets/images/${rel}`];
+  if (!hit) throw new Error(`No image at src/assets/images/${rel}`);
+  return hit.default;
+};
 
 const site = siteRoot(Astro.site);
 const jsonLd = {
@@ -160,34 +178,50 @@ const jsonLd = {
             <div data-reveal="up">
               <h2 class="text-2xl font-bold tracking-tight text-navy sm:text-4xl">Our work</h2>
             </div>
-            <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <div class:list={["mt-10", SERVICE_WORK_GRID.class]}>
               {examples.map((ex) => (
                 <div data-reveal>
-                  <div class="flex h-full flex-col rounded-xl border border-border bg-surface-light p-6">
-                    <p class="text-sm font-medium text-accent-ink">{ex.status}</p>
-                    <h3 class="mt-2 text-lg font-semibold text-navy">{ex.title}</h3>
-                    <p class="mt-3 flex-1 text-sm leading-relaxed text-muted">{ex.desc}</p>
-                    {ex.href && (
-                      <a
-                        href={ex.href}
-                        class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-ink transition-colors hover:text-navy"
-                      >
-                        {ex.linkText ?? "Read the case study"}
-                        <svg
-                          xmlns="http://www.w3.org/2000/svg"
-                          viewBox="0 0 20 20"
-                          fill="currentColor"
-                          class="h-4 w-4"
-                          aria-hidden="true"
-                        >
-                          <path
-                            fill-rule="evenodd"
-                            d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z"
-                            clip-rule="evenodd"
-                          />
-                        </svg>
-                      </a>
+                  <div class="flex h-full flex-col overflow-hidden rounded-xl border border-border bg-surface-light">
+                    {ex.image && (
+                      <div class="relative aspect-video overflow-hidden border-b border-border bg-surface">
+                        <Picture
+                          src={screenshot(ex.image)}
+                          alt=""
+                          formats={["avif"]}
+                          fallbackFormat="webp"
+                          pictureAttributes={{ class: "contents" }}
+                          widths={[480, 768, 1024]}
+                          sizes={SERVICE_WORK_GRID.sizes}
+                          class="absolute inset-0 h-full w-full object-cover object-top"
+                        />
+                      </div>
                     )}
+                    <div class="flex flex-1 flex-col p-6">
+                      <p class="text-sm font-medium text-accent-ink">{ex.status}</p>
+                      <h3 class="mt-2 text-lg font-semibold text-navy">{ex.title}</h3>
+                      <p class="mt-3 flex-1 text-sm leading-relaxed text-muted">{ex.desc}</p>
+                      {ex.href && (
+                        <a
+                          href={ex.href}
+                          class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-ink transition-colors hover:text-navy"
+                        >
+                          {ex.linkText ?? "Read the case study"}
+                          <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 20 20"
+                            fill="currentColor"
+                            class="h-4 w-4"
+                            aria-hidden="true"
+                          >
+                            <path
+                              fill-rule="evenodd"
+                              d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z"
+                              clip-rule="evenodd"
+                            />
+                          </svg>
+                        </a>
+                      )}
+                    </div>
                   </div>
                 </div>
               ))}
