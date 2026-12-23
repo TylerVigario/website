@@ -35,8 +35,8 @@ export const caseStudies: CaseStudy[] = [
     title: "iTaleSoWell",
     category: "Creator platform",
     summary:
-      "Dark short fiction by Aniken D. Robinson, scattered across five platforms that each owned a slice of his audience. VTS built him an address of his own \u2014 a masked host, thirty-four tales with cover art and an ePub apiece, a reader built for phones, a mailing list nobody can throttle, and the back office he runs all of it from.",
-    tags: ["Static site", "Editorial back office", "ePub generation", "Wattpad sync", "SES"],
+      "Dark short fiction by Aniken D. Robinson, scattered across five platforms that each owned a slice of his audience. VTS built him an address of his own: a masked host, thirty-four tales with cover art and an ePub apiece, a reader built for phones, a mailing list on his own domain, and the back office he writes them in.",
+    tags: ["SvelteKit", "PostgreSQL", "Editorial back office", "ePub generation", "SES"],
     year: "2026",
     status: "Live",
     // Path relative to src/assets/images, resolved to a build-time
