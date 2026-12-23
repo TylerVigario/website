@@ -1,5 +1,8 @@
 ---
 import ServicePage from "@/components/ServicePage.astro";
+import { caseStudies } from "@/lib/work";
+
+const outcomeOf = (slug: string) => caseStudies.find((cs) => cs.slug === slug)?.outcome;
 
 const capabilities = [
   {
@@ -43,12 +46,14 @@ const examples = [
     status: "Client since 2021",
     desc: "Two stores, seventeen machines managed remotely, register backups verified before they go off-site, and phones, the online store and the paperwork looked after.",
     href: "/work/bravo-farms",
+    outcome: outcomeOf("bravo-farms"),
   },
   {
     title: "POTS-to-VoIP Migration",
     status: "Client engagement",
     desc: "A $945 monthly phone bill cut to under $50, and an unauthorized $5,000 contract defeated with an FCC complaint in 15 days.",
     href: "/work/voip",
+    outcome: outcomeOf("voip"),
   },
 ];
 ---

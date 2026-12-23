@@ -7,9 +7,9 @@ import PhotoCredit from "@/components/PhotoCredit.astro";
 
 /**
  * A client's logo over the engagement's outcome, for a case study with no
- * screenshot to lead with. One panel in two places: the /work card, and
- * the hero of the case study itself, so the two cannot show different
- * numbers.
+ * screenshot to lead with. One panel in three places: the /work card, the
+ * work card on a service page, and the hero of the case study itself, so
+ * they cannot show different numbers.
  *
  * The logo is drawn at a fixed height, so it is served at that height and
  * twice it, and Astro works out the width.
@@ -21,19 +21,26 @@ import PhotoCredit from "@/components/PhotoCredit.astro";
  *
  * A backdrop, when the outcome has one, is the client's own place, faded
  * behind the logo. The wash is white at 90% in the middle, where the text
- * is, thinning to 65% at the corners; on a phone the text reaches nearly
- * to the corners, so there it thins only to 80%. The muted caption keeps
- * at least 4.5:1 over the darkest pixel behind it, measured with the text
- * hidden at 360 to 1440px. The photo is decorative here, so its alt is
- * empty. In a hero the credit goes right under the panel; a card is a
- * link, which cannot hold the credit's links, so /work credits those.
+ * is, thinning to 65% at the corners; in a panel narrower than 32rem
+ * (512px) the text reaches nearly to the corners, so there it thins only
+ * to 80%. That is the panel's width too, not the screen's: a service
+ * page's cards are narrower than a /work card on the same screen. Every
+ * line of text keeps at least 4.5:1 over the darkest pixel behind it,
+ * measured with the text hidden at 320 to 1920px on /work, both case
+ * studies and the Managed IT page. The photo is
+ * decorative here, so its alt is empty. In a hero the credit goes right
+ * under the panel; on a card, the page credits it under its grid, since a
+ * /work card is a link and cannot hold the credit's links.
  */
 interface Props {
   outcome: NonNullable<CaseStudy["outcome"]>;
   /** The case study's own hero: larger, bordered, and loaded first. */
   lead?: boolean;
+  /** The backdrop's `sizes`, for a card laid out other than /work's. */
+  sizes?: string;
 }
-const { outcome, lead = false } = Astro.props;
+const { outcome, lead = false, sizes = lead ? CASE_STUDY_LEAD_SIZES : WORK_CARD_SIZES } =
+  Astro.props;
 
 const images = import.meta.glob<{ default: ImageMetadata }>("/src/assets/images/work/**/*", {
   eager: true,
@@ -69,13 +76,13 @@ const Frame = lead && outcome.backdrop ? "figure" : Fragment;
           pictureAttributes={{ class: "contents" }}
           priority={lead}
           widths={[480, 768, 1024]}
-          sizes={lead ? CASE_STUDY_LEAD_SIZES : WORK_CARD_SIZES}
+          sizes={sizes}
           class:list={[
             "absolute inset-0 h-full w-full object-cover",
             !lead && "transition-transform duration-500 ease-out group-hover:scale-105",
           ]}
         />
-        <div class="absolute inset-0 bg-radial from-surface-light/90 from-60% to-surface-light/80 sm:from-30% sm:to-surface-light/65" />
+        <div class="absolute inset-0 bg-radial from-surface-light/90 from-60% to-surface-light/80 @lg:from-30% @lg:to-surface-light/65" />
       </>
     )
   }
