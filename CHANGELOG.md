@@ -1,5 +1,35 @@
 # Changelog
 
+## [1.24.0](https://github.com/TylerVigario/website/compare/v1.23.3...v1.24.0) (2026-12-24)
+
+### Features
+
+* List Gumption under work in development
+* Show n2words among the software work
+* Show a screenshot on each work card of the websites and software pages
+* Show press among the software work
+* Show a screenshot on each card of the work in development
+* Show each case study's outcome panel on the Managed IT page
+* List Keel among the work in development
+* Show the crews' operator manual in the Pipetree case study
+
+### Bug Fixes
+
+* Date Pipetree's daily production, early 2026 until July 2026
+* Count iTaleSoWell's thirty-four tales
+* Count Bravo Farms' seventeen managed machines
+* Take Turf Tracker off the work in development
+* Say what print work Bravo Farms' engagement covers
+* Keep the outcome panel's text inside it on narrow screens
+* Name the work in development among the reserved written content
+* Bring the iTaleSoWell case study up to date
+
+### Build & Packaging
+
+* **deps:** Bump nodemailer from 10.6.4 to 10.6.7
+* **deps:** Bump the astro group across 1 directory with 3 updates
+* **deps:** Bump astro to 7.5.2, @astrojs/node to 11.2.1 and vite to 8.4.4
+
 ## [1.23.3](https://github.com/TylerVigario/website/compare/v1.23.2...v1.23.3) (2026-12-15)
 
 ### Build & Packaging
