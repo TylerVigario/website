@@ -72,7 +72,7 @@ updates:
       - dependency-name: typescript
         update-types: ["version-update:semver-major"]
       # @types/node tracks the runtime, and .nvmrc plus engines.node both
-      # pin Node 24. Types ahead of the runtime describe APIs that are
+      # pin Node 26. Types ahead of the runtime describe APIs that are
       # not there.
       - dependency-name: "@types/node"
         update-types: ["version-update:semver-major"]

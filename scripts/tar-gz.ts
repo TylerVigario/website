@@ -19,7 +19,7 @@
  *
  * Compression is reproducible only by the same zlib. nodejs.org's builds
  * carry their own; a distribution's may link the system's instead
- * (Fedora's nodejs24 links zlib-ng), which compresses the same tar into
+ * (Fedora's nodejs26 links zlib-ng), which compresses the same tar into
  * different bytes. `sharedZlib` says which this Node is.
  */
 import fs from "node:fs";
