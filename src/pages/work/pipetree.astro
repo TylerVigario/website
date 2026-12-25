@@ -20,6 +20,7 @@ const jsonLd = {
   headline: "Pipetree Case Study",
   url: `${site}/work/pipetree`,
   datePublished: "2026-07-22",
+  dateModified: "2026-12-25",
   image: new URL(imgAddressesFull0.src, site).href,
   author: founderRef(site),
   publisher: businessRef(site),
@@ -39,7 +40,7 @@ const jsonLd = {
 
 const stats = [
   { value: "248", label: "production releases, Feb–Jul 2026" },
-  { value: "10", label: "typed field-entry kinds" },
+  { value: "20", label: "typed field-entry kinds" },
   { value: "0", label: "stored pipe models — the graph is derived" },
   { value: "AGPL", label: "open source, v3.0-or-later" },
 ];
@@ -47,15 +48,15 @@ const stats = [
 const ideas = [
   {
     title: "The data is the graph",
-    body: "There is no Pipe table, no CAD import, no pre-defined segments. As operators log inspections, segments connect into chains, chains group by address, and completeness is computed from the actual run data on every read. Delete an entry and the tree updates. Reroute a lateral and it reflows. There is never a sync bug between the data and the derived graph — they are the same thing.",
+    body: "The database has no pipe table, and nothing is imported from CAD or drawn in advance. As operators log inspections, segments connect into chains, chains group by address, and completeness is computed from the runs on every read. Delete an entry and the tree updates. Reroute a lateral and it reflows. The graph is never stored, so there is no second copy to fall out of step.",
   },
   {
-    title: "Topology and completeness are two axes",
-    body: "A questionable camera run still shows the pipe on the map — but only a successful run (or one a PM explicitly accepts) proves the endpoint complete. A lateral can be visible and unproven at the same time, and the UI says so. Conflating those two axes is how inspection operations end up trusting maps they shouldn't.",
+    title: "Topology and completeness are separate",
+    body: "A questionable camera run still puts the pipe on the map, but only a successful run, or one a project manager accepts, proves the endpoint complete. A lateral can be on the map and unproven at the same time, and the screen says so.",
   },
   {
     title: "The pipe tree is the review surface",
-    body: "There is no click-through-every-submission verification workflow. Project managers see the same graph the operators built, annotated with action tags — needs cleanout, orphaned branch, unlinked, pending review — and clear them inline. Accept flips a questionable run to success; Reject drops a wrong run so the next-newest wins automatically. Every change is audited.",
+    body: "Project managers review on the same graph the operators built, not submission by submission. It carries tags for what needs attention: needs cleanout, needs jetting, unlinked, pending review. Accepting a questionable run counts it as a success. Rejecting a wrong one lets the next-newest run stand in its place. Every action is recorded in an audit log.",
   },
 ];
 
@@ -68,7 +69,7 @@ const stack = [
   {
     layer: "Data",
     choice:
-      "PostgreSQL with Prisma, Zod validation at every API edge, native Postgres enums for closed sets",
+      "PostgreSQL with Prisma, requests validated with Zod, native Postgres enums for closed sets",
   },
   {
     layer: "Field UX",
@@ -79,11 +80,11 @@ const stack = [
     layer: "Auth",
     choice: "Session auth for people, service tokens for machines, one dispatch path for both",
   },
-  { layer: "Geo", choice: "Google Places + Maps with per-tap GPS anomaly warnings" },
+  { layer: "Geo", choice: "Google Places for addresses and Google Maps, with a distance check between taps" },
   {
     layer: "Deploy",
     choice:
-      "GPG-signed RPMs from self-hosted CI onto hardened Fedora + systemd — no containers, no cloud dependency",
+      "A signed RPM built from a tagged commit, installed on Fedora and run by systemd with its sandboxing on, without containers",
   },
 ];
 ---
@@ -160,17 +161,13 @@ const stack = [
                   submission: camera runs, taps discovered, access problems, photos, footage.
                 </p>
                 <p>
-                  The hard part isn&apos;t collecting that data &mdash; it&apos;s knowing what it
-                  adds up to. Which addresses are actually proven complete? Which laterals were seen
-                  but never verified? Which runs conflict? General-purpose tools &mdash; paper
-                  forms, spreadsheets, folders of video files &mdash; can&apos;t answer those
-                  questions, because they don&apos;t understand that the data describes a connected
-                  network of pipes.
+                  Paper forms, spreadsheets and folders of video files hold those runs one at a
+                  time. The questions are about the network they add up to: which addresses are
+                  proven complete, which laterals were seen but never verified, and which runs
+                  conflict.
                 </p>
                 <p>
-                  Pipetree was designed by someone who has run these crews. That&apos;s the
-                  difference: it encodes how the work actually happens in the field, not how an
-                  office imagines it happens.
+                  Pipetree was designed by our founder, who has run these crews.
                 </p>
               </div>
             </div>
@@ -183,7 +180,7 @@ const stack = [
         <div class="mx-auto max-w-6xl px-6">
           <div data-reveal="up">
             <h2 class="text-center text-2xl font-bold tracking-tight text-navy sm:text-4xl">
-              Three load-bearing ideas
+              How it works
             </h2>
           </div>
           <div class="mt-10 grid gap-6 lg:grid-cols-3">
@@ -220,22 +217,24 @@ const stack = [
           <div data-reveal="up">
             <div class="mx-auto max-w-3xl">
               <h2 class="text-2xl font-bold tracking-tight text-navy sm:text-4xl">
-                Built for muddy gloves, not office chairs
+                Entering data in the field
               </h2>
               <div class="mt-6 space-y-4 text-muted leading-relaxed sm:text-lg">
                 <p>
-                  Operators don&apos;t get input gates &mdash; they get suggestions and warnings.
-                  Bad data is a review concern, not a submission blocker; a tap GPS reading 1,000
-                  feet from its siblings surfaces an amber warning without stopping the save. Drafts
-                  auto-save every two seconds and sync across devices, so a submission started on
-                  the truck laptop finishes on a phone. Photos are typed slots per entry &mdash; the
-                  operator sees exactly which shots this entry still needs, and requirements are
-                  enforced at submission, not mid-crawl.
+                  An entry can&apos;t be saved without its required fields and photos. What only
+                  looks wrong gets a warning and still saves: a tap whose address is more than 150
+                  meters from the nearest other tap is marked as far, and past 300 meters as likely
+                  incorrect.
                 </p>
                 <p>
-                  New entries pre-fill from the previous one &mdash; but only fields where being
-                  wrong costs nothing to fix. Addresses carry forward; lateral IDs never do. Getting
-                  that boundary right is field knowledge, not software knowledge.
+                  Drafts save two seconds after the last change and sync across devices, so a
+                  submission started on the truck laptop can be finished on a phone. Each kind of
+                  entry has its own photo slots, and the form shows which are still missing.
+                </p>
+                <p>
+                  New entries pre-fill a few fields from the operator&apos;s earlier ones, among
+                  them the address, the lateral ID and the direction of the run. The rule for what
+                  carries forward is that a wrong value has to cost the operator almost nothing.
                 </p>
               </div>
             </div>
@@ -255,13 +254,12 @@ const stack = [
           <div data-reveal="up">
             <div class="mx-auto max-w-3xl">
               <h2 class="text-2xl font-bold tracking-tight text-navy sm:text-4xl">
-                Deliberately boring architecture
+                What it runs on
               </h2>
               <p class="mt-6 text-muted leading-relaxed sm:text-lg">
-                One Next.js process, one PostgreSQL database, one Linux host. No message broker, no
-                queue, no background-worker fleet &mdash; scheduled work is CLI subcommands the app
-                ships, run by systemd timers. Boring is what lets one engineer ship 248 production
-                releases in five months without an ops team.
+                One Next.js process, one PostgreSQL database, one Linux host. There is no message
+                broker and no queue: scheduled work is subcommands of the app&apos;s own CLI, run by
+                systemd timers. One engineer shipped 248 production releases of it in five months.
               </p>
             </div>
           </div>
@@ -288,14 +286,14 @@ const stack = [
           <div data-reveal="up">
             <div class="mx-auto max-w-3xl">
               <h2 class="text-2xl font-bold tracking-tight text-navy sm:text-4xl">
-                Open source, on purpose
+                Open source
               </h2>
               <div class="mt-6 space-y-4 text-muted leading-relaxed sm:text-lg">
                 <p>
-                  Pipetree&apos;s source is released under AGPL-3.0-or-later. If someone modifies it
-                  and runs the modified copy as a service, the people using that service get the
-                  source &mdash; reciprocity that survives the SaaS era. Install it, self-host it,
-                  hack on it; the deployment contract is real and documented.
+                  Pipetree&apos;s source is released under AGPL-3.0-or-later, so anyone can run it
+                  or change it. Someone who modifies it and runs the modified copy as a service has
+                  to offer that copy&apos;s source to the people using it. The repository documents
+                  how a release is built, signed and installed.
                 </p>
                 <p>
                   <a
