@@ -1,5 +1,16 @@
 # Changelog
 
+## [1.24.1](https://github.com/TylerVigario/website/compare/v1.24.0...v1.24.1) (2026-12-25)
+
+### Bug Fixes
+
+* Say the iTaleSoWell site runs on Node 26
+* Correct the Pipetree case study and keep it to the record
+
+### Build & Packaging
+
+* Build and test on Node 26.15.1, the version production runs
+
 ## [1.24.0](https://github.com/TylerVigario/website/compare/v1.23.3...v1.24.0) (2026-12-24)
 
 ### Features
