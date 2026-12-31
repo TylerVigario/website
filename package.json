@@ -52,7 +52,7 @@
     "@commitlint/cli": "^21.3.0",
     "@eslint/css": "^2.0.1",
     "@kjanat/actionlint": "1.17.1",
-    "@tylervigario/commitlint-config": "github:TylerVigario/commitlint-config#semver:^0.4.0",
+    "@tylervigario/commitlint-config": "^0.4.1",
     "@types/better-sqlite3": "^9.6.0",
     "@types/node": "^26.6.12",
     "caniuse-lite": "^1.0.30001835",
