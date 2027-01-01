@@ -42,8 +42,9 @@ logo, and the founder's name and likeness: this licence grants no right
 to use any of them, under trademark law (AGPL §7(e)) or otherwise, and a
 fork runs under its own name. `src/assets/images/` in full, apart from the
 photographs under `stock/`, the Bravo Farms logo and the screenshot of
-n2words' site, which are other people's (below) — the VTS logo, the social-sharing card, and every
-client screenshot under `src/assets/images/work/`. Also every file in
+n2words' site, which are other people's (below) — the VTS logo, the social-sharing card, the
+founder's photograph, and every client screenshot under
+`src/assets/images/work/`. Also every file in
 `public/`, which is the logo mark in the formats browsers and home
 screens ask for: `favicon.ico`, `apple-touch-icon.png`, `icon-192.png`
 and `icon-512.png`. The reservation follows the files, not the path.

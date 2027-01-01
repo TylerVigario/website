@@ -95,3 +95,11 @@ export const BAND_PAIR = {
   desktop: "(min-width: 1152px) 447px, (min-width: 1024px) calc(42.5vw - 43px), calc(85vw - 43px)",
   phone: "(min-width: 1152px) 156px, (min-width: 1024px) calc(15vw - 16px), calc(30vw - 16px)",
 };
+
+/** The founder's photo on /about: a fixed width at each breakpoint, and
+ *  from lg (1024px) the 20rem column of lg:grid-cols-[20rem_1fr]. Each is
+ *  2px less for the border: 158px, 190px, 318px. */
+export const PORTRAIT: ImageGrid = {
+  class: "w-40 sm:w-48 lg:w-full",
+  sizes: "(min-width: 1024px) 318px, (min-width: 640px) 190px, 158px",
+};
