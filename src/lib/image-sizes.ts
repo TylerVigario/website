@@ -58,6 +58,15 @@ export const SERVICE_WORK_GRID: ImageGrid = {
     "(min-width: 1152px) 350px, (min-width: 1024px) calc(33.33vw - 34px), (min-width: 640px) calc(50vw - 38px), calc(100vw - 50px)",
 };
 
+/** The three case studies on the home page: the service pages' grid, where
+ *  the third card takes both columns while there are two, so its picture
+ *  is as wide as the page until lg (1024px). */
+export const HOME_WORK_GRID = {
+  ...SERVICE_WORK_GRID,
+  lastSizes:
+    "(min-width: 1152px) 350px, (min-width: 1024px) calc(33.33vw - 34px), calc(100vw - 50px)",
+};
+
 /** The image beside a case study's introduction: the 1.1fr column of
  *  lg:grid-cols-[0.9fr_1.1fr] with gap-12 (48px), so 0.55 of what the gap
  *  leaves: (100vw - 48 - 48) * 0.55 - 2 = 55vw - 55px, and

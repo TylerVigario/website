@@ -1,5 +1,6 @@
 ---
 import ServicePage from "@/components/ServicePage.astro";
+import { caseStudy } from "@/lib/work";
 
 const capabilities = [
   {
@@ -41,7 +42,7 @@ const examples = [
   {
     title: "iTaleSoWell",
     status: "Live",
-    desc: "An author's site: thirty-four stories with cover art and an ePub each, a reader built for phones, a mailing list, and the back office the author runs it all from.",
+    desc: caseStudy("italesowell").brief,
     href: "/work/italesowell",
     image: "work/italesowell/hero.webp",
   },
