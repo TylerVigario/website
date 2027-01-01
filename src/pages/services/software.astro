@@ -1,6 +1,6 @@
 ---
 import ServicePage from "@/components/ServicePage.astro";
-import { projects } from "@/lib/work";
+import { caseStudy, projects } from "@/lib/work";
 
 const capabilities = [
   {
@@ -42,7 +42,7 @@ const examples = [
   {
     title: "Pipetree",
     status: "Open source",
-    desc: "Field operations for crossbore sewer inspection: crews enter what they find, and the office sees the network it adds up to. In daily use from early 2026 until July 2026.",
+    desc: caseStudy("pipetree").brief,
     href: "/work/pipetree",
     image: "work/pipetree/addresses-full.webp",
   },

@@ -1,0 +1,135 @@
+---
+import { Picture } from "astro:assets";
+import type { ImageMetadata } from "astro";
+import OutcomePanel from "@/components/OutcomePanel.astro";
+import PhotoCredit from "@/components/PhotoCredit.astro";
+import { HOME_WORK_GRID } from "@/lib/image-sizes";
+import { caseStudy } from "@/lib/work";
+
+/**
+ * Three case studies on the home page, one for each kind of work the
+ * first three service cards name. Their words and pictures come from
+ * work.ts, as /work's do.
+ *
+ * The third takes both columns between sm and lg, where the grid has two,
+ * and its picture is cropped shallower there, so no card sits alone beside
+ * a gap. It has to be one with a screenshot: an outcome panel's text is
+ * sized for a card.
+ */
+const featured = [caseStudy("voip"), caseStudy("italesowell"), caseStudy("pipetree")];
+
+const previews = import.meta.glob<{ default: ImageMetadata }>("/src/assets/images/work/**/*", {
+  eager: true,
+});
+const preview = (rel: string) => {
+  const hit = previews[`/src/assets/images/${rel}`];
+  if (!hit) throw new Error(`No image at src/assets/images/${rel}`);
+  return hit.default;
+};
+
+// The cards are links, which cannot hold a credit's links, so the photos
+// behind them are credited under the grid.
+const backdrops = [...new Set(featured.flatMap((cs) => cs.outcome?.backdrop ?? []))];
+---
+
+<section class="py-16 lg:py-20">
+  <div class="mx-auto max-w-6xl px-6">
+    <div data-reveal class="mb-10 lg:mb-16">
+      <h2 class="text-3xl font-bold tracking-tight text-navy sm:text-4xl md:text-5xl">Our work</h2>
+      <p class="mt-4 max-w-3xl text-lg text-balance text-muted">
+        A phone bill, a website and a field app: what each job was, and how it turned out.
+      </p>
+    </div>
+
+    <div class={HOME_WORK_GRID.class}>
+      {
+        featured.map((cs, i) => {
+          const last = i === featured.length - 1;
+          return (
+            <div data-reveal class:list={[last && "sm:max-lg:col-span-2"]}>
+              <a
+                href={cs.href}
+                class="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-surface-light transition-all hover:-translate-y-1 hover:border-accent/30 hover:shadow-lg"
+              >
+                {cs.preview ? (
+                  <div
+                    class:list={[
+                      "relative aspect-video overflow-hidden border-b border-border bg-surface",
+                      last && "sm:max-lg:aspect-5/2",
+                    ]}
+                  >
+                    <Picture
+                      src={preview(cs.preview)}
+                      alt=""
+                      formats={["avif"]}
+                      fallbackFormat="webp"
+                      pictureAttributes={{ class: "contents" }}
+                      widths={[480, 768, 1024]}
+                      sizes={last ? HOME_WORK_GRID.lastSizes : HOME_WORK_GRID.sizes}
+                      class="absolute inset-0 h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-105"
+                    />
+                  </div>
+                ) : cs.outcome ? (
+                  <OutcomePanel outcome={cs.outcome} sizes={HOME_WORK_GRID.sizes} />
+                ) : null}
+                <div class="flex flex-1 flex-col p-6">
+                  <p class="text-sm font-medium text-accent-ink">{cs.category}</p>
+                  <h3 class="mt-2 text-lg font-semibold text-navy">{cs.title}</h3>
+                  <p class="mt-3 flex-1 text-sm leading-relaxed text-muted">{cs.brief}</p>
+                  <span class="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-accent-ink transition-colors group-hover:text-navy">
+                    Read the case study
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 20 20"
+                      fill="currentColor"
+                      class="h-4 w-4 transition-transform group-hover:translate-x-0.5"
+                      aria-hidden="true"
+                    >
+                      <path
+                        fill-rule="evenodd"
+                        d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z"
+                        clip-rule="evenodd"
+                      />
+                    </svg>
+                  </span>
+                </div>
+              </a>
+            </div>
+          );
+        })
+      }
+    </div>
+
+    <div class="mt-10 text-center">
+      <a
+        href="/work"
+        class="inline-flex items-center gap-1.5 text-sm font-medium text-accent-ink transition-colors hover:text-navy"
+      >
+        View all work
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 20 20"
+          fill="currentColor"
+          class="h-4 w-4"
+          aria-hidden="true"
+        >
+          <path
+            fill-rule="evenodd"
+            d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z"
+            clip-rule="evenodd"
+          />
+        </svg>
+      </a>
+    </div>
+
+    <div class="mt-8 space-y-1 text-xs leading-relaxed text-muted">
+      {
+        backdrops.map((photo) => (
+          <p>
+            <PhotoCredit photo={photo} />
+          </p>
+        ))
+      }
+    </div>
+  </div>
+</section>
