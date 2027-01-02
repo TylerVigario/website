@@ -62,8 +62,9 @@ and `icon-512.png`. The reservation follows the files, not the path.
   `src/pages/services/` and `src/components/Services.astro`
 - the POTS migration copy in `src/components/POTSLanding.astro` and
   `src/pages/pots-migration.astro`
-- the about, hero, and call-to-action copy, in `src/pages/index.astro`,
-  `src/components/Hero.astro`, `src/components/HomeWork.astro`,
+- the about, hero, and call-to-action copy, and the home page's questions
+  and answers, in `src/pages/index.astro`, `src/components/Hero.astro`,
+  `src/components/HomeWork.astro`, `src/components/HomeQuestions.astro`,
   `src/pages/about.astro` and `src/components/About.astro`, and on each
   page above
 - the privacy policy's text in `src/pages/privacy.astro`

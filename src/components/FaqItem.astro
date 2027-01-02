@@ -1,8 +1,13 @@
 ---
 // <details>: it opens with JavaScript disabled, is keyboard operable,
 // and announces its own expanded state without aria bookkeeping.
-interface Props { q: string; a: string }
-const { q, a } = Astro.props;
+interface Props {
+  q: string;
+  a: string;
+  /** The page that says more, linked after the answer. */
+  more?: { text: string; href: string };
+}
+const { q, a, more } = Astro.props;
 ---
 <details class="group border-b border-border">
   <summary
@@ -14,5 +19,5 @@ const { q, a } = Astro.props;
       aria-hidden="true">+</span
     >
   </summary>
-  <p class="pb-4 leading-relaxed text-muted">{a}</p>
+  <p class="pb-4 leading-relaxed text-muted">{a}{more && <>{" "}<a href={more.href} class="text-accent-ink underline transition-colors hover:text-navy">{more.text}</a></>}</p>
 </details>

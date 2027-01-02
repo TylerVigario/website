@@ -4,6 +4,7 @@ import Hero from "@/components/Hero.astro";
 import HomeWork from "@/components/HomeWork.astro";
 import Services from "@/components/Services.astro";
 import About from "@/components/About.astro";
+import HomeQuestions from "@/components/HomeQuestions.astro";
 import vtsLogo from "@/assets/images/vts-logo.png";
 import { areaServed, founderRef, PHONE } from "@/lib/business";
 import { services } from "@/lib/services";
@@ -170,8 +171,10 @@ const jsonLd = {
         </div>
       </div>
 
+      <HomeQuestions />
+
       {/* CTA banner — no form, links to /contact */}
-      <section class="bg-surface py-16 lg:py-20">
+      <section class="py-16 lg:py-20">
         <div class="mx-auto max-w-6xl px-6">
           <div data-reveal="up">
             <div class="mx-auto max-w-3xl text-center">
