@@ -1,0 +1,71 @@
+---
+import { PHONE } from "@/lib/business";
+import FaqItem from "@/components/FaqItem.astro";
+
+/**
+ * What someone wants settled before they ask for a quote, just above the
+ * invitation to. An answer links to the page that says more, where there
+ * is one, and the two have to agree: when that page changes, its answer
+ * here changes with it.
+ */
+const questions = [
+  {
+    q: "What does it cost?",
+    a: "We charge by the hour, with no retainers. On-site visits add travel, by the mile, and website hosting is a separate charge that depends on your traffic and what the site needs. You get a clear scope and an honest estimate first. Both are free, and you haven't committed to anything until you say go.",
+  },
+  {
+    q: "Where do you work?",
+    a: "On site across the Central Valley: Fresno, Kings, Tulare and Madera counties. Work that can be done remotely, we do nationwide.",
+  },
+  {
+    q: "Who will I be dealing with?",
+    a: "Tyler Vigario, our founder, leads every project. No ticket queues and no rotating contractors, so you explain your setup once.",
+    more: { text: "About Tyler", href: "/about" },
+  },
+  {
+    q: "Can you look after the computers we already have?",
+    a: "Yes. We set up remote management, keep everything patched, verify the backups and write down what's where. We've looked after Bravo Farms' IT since 2021. The assessment is free.",
+    more: { text: "See the Bravo Farms case study", href: "/work/bravo-farms" },
+  },
+  {
+    q: "Does our website have to be hosted with you?",
+    a: "No. It can run on our servers, on a machine at your place, or on a virtual or dedicated server you rent. We don't use shared hosting, because a custom site needs full access to the machine it runs on.",
+    more: { text: "Websites & Hosting", href: "/services/websites" },
+  },
+  {
+    q: "Do we keep what you build?",
+    a: "Yes, all of it. A website's domain is in your name, and its files are yours to take elsewhere. With custom software, you get a full copy, with all your data and the documentation. Some of what we build is open source, which others can use too. If you want software that's only yours, we'll quote it that way, at a different rate.",
+    more: { text: "Custom Software", href: "/services/software" },
+  },
+  {
+    q: "Do security cameras come with a monthly fee?",
+    a: "No. Detection and recording run on hardware you own, so there's no cloud subscription, and the cameras keep recording if the internet goes down.",
+    more: { text: "How the cameras work", href: "/services/security-cameras" },
+  },
+  {
+    q: "Do you only work with businesses?",
+    a: "No. Small businesses are our focus, but we set up home networks and WiFi too.",
+    more: { text: "Networking & WiFi", href: "/services/networking" },
+  },
+  {
+    q: "What happens after I send the form?",
+    a: "We reply by phone or email, whichever you gave us. It's usually the same day, but it can take two or three. If it's urgent, call. What you send is never sold, and never added to a mailing list.",
+    more: { text: "Read the privacy policy", href: "/privacy" },
+  },
+];
+---
+
+<section class="bg-surface py-16 lg:py-20">
+  <div class="mx-auto grid max-w-6xl gap-8 px-6 lg:grid-cols-3 lg:gap-16">
+    <div data-reveal>
+      <h2 class="text-3xl font-bold tracking-tight text-navy sm:text-4xl">Before you ask for a quote</h2>
+      <p class="mt-4 text-lg text-muted">
+        Something else? Call or text{" "}
+        <a href={PHONE.href} class="whitespace-nowrap text-accent-ink underline transition-colors hover:text-navy">{PHONE.display}</a>.
+      </p>
+    </div>
+    <div data-reveal class="border-t border-border lg:col-span-2">
+      {questions.map((item) => <FaqItem {...item} />)}
+    </div>
+  </div>
+</section>
