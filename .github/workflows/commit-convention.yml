@@ -1,7 +1,9 @@
 name: Commit convention
 
-# Conventional Commits at both ends, against .commitlintrc.js, the same
-# config the local commit-msg hook reads.
+# Conventional Commits at both ends, against commitlint.title.js: the rules
+# the local commit-msg hook reads from .commitlintrc.js, without the pass it
+# gives what git writes on a branch (`Merge branch …`, `fixup! …`). Those
+# are squashed away on a branch; as a title, one would land on main.
 #
 #   Validate PR title   pull_request   A gate: it can block the merge.
 #   Lint main           push to main   A report: the commit already exists.
@@ -60,7 +62,7 @@ jobs:
           TITLE: ${{ github.event.pull_request.title }}
         # printf, not echo: a title that happens to start with `-n`/`-e`
         # would be eaten by echo as a flag, truncating what commitlint sees.
-        run: printf '%s\n' "$TITLE" | npx --no-install commitlint
+        run: printf '%s\n' "$TITLE" | npx --no-install commitlint --config commitlint.title.js
 
   main:
     name: Lint main
@@ -91,7 +93,8 @@ jobs:
              || ! git cat-file -e "$BEFORE^{commit}" 2>/dev/null \
              || ! git merge-base --is-ancestor "$BEFORE" "$AFTER" 2>/dev/null; then
             echo "no range from $BEFORE; linting $AFTER alone"
-            npx --no-install commitlint --last --verbose
+            npx --no-install commitlint --config commitlint.title.js --last --verbose
           else
-            npx --no-install commitlint --from "$BEFORE" --to "$AFTER" --verbose
+            npx --no-install commitlint --config commitlint.title.js \
+              --from "$BEFORE" --to "$AFTER" --verbose
           fi
